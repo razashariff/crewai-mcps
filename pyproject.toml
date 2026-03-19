@@ -1,0 +1,60 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "crewai-mcps"
+version = "0.1.0"
+description = "Cryptographic security layer for CrewAI MCP tool calls — message signing, replay protection, and tool-pinning"
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.10"
+authors = [
+    {name = "Raza Sharif", email = "contact@agentsign.dev"},
+]
+keywords = [
+    "crewai",
+    "mcp",
+    "security",
+    "signing",
+    "model-context-protocol",
+    "agent-security",
+    "tool-security",
+    "mcps",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Security",
+    "Topic :: Security :: Cryptography",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = [
+    "cryptography>=41.0",
+]
+
+[project.optional-dependencies]
+crewai = [
+    "crewai>=0.80.0",
+]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/razashariff/crewai-mcps"
+Repository = "https://github.com/razashariff/crewai-mcps"
+Issues = "https://github.com/razashariff/crewai-mcps/issues"
+
+[tool.setuptools.packages.find]
+include = ["crewai_mcps*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
